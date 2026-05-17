@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web of Index｜指数定投信息汇总 Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="topbar" aria-label="主导航">
+        <a class="brand" href="#top" aria-label="Web of Index 首页">
+          <span class="brand-mark">WoI</span>
+          <span>Web of Index</span>
+        </a>
+        <div class="nav-links">
+          <a href="#dashboard">指数仪表盘</a>
+          <a href="#strategy">定投策略</a>
+          <a href="#learn">新手速览</a>
+        </div>
+      </nav>
+
+      <section id="top" class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">给指数定投新手的专业化信息汇总</p>
+          <h1>用估值、趋势和纪律，把中国与全球成长指数放进一张决策桌。</h1>
+          <p class="hero-subtitle">
+            Demo 聚焦纳斯达克 100、上证 50、亚太成长基金三个方向，用简单的红绿灯信号展示市盈率、回撤、定投建议和需要关注的风险。
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#dashboard">查看今日仪表盘</a>
+            <a class="button ghost" href="#strategy">生成定投计划</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="组合概览">
+          <span class="card-label">Demo 组合温度</span>
+          <strong>中性偏低估</strong>
+          <p>当前信号建议：维持基础定投，优先补充估值更低且基本面稳定的宽基指数。</p>
+          <div class="temperature-bar" aria-hidden="true"><span style="width: 42%"></span></div>
+          <small>数据为演示样例，正式版本可接入实时行情与基金净值。</small>
+        </aside>
+      </section>
+    </header>
+
+    <main>
+      <section class="section intro" aria-labelledby="intro-title">
+        <div>
+          <p class="eyebrow">为什么需要它</p>
+          <h2 id="intro-title">不必成为金融专家，也能拥有更结构化的定投判断。</h2>
+        </div>
+        <div class="intro-cards">
+          <article>
+            <span>01</span>
+            <h3>估值优先</h3>
+            <p>把市盈率、市净率和历史分位放在首页，快速判断指数贵不贵。</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>纪律执行</h3>
+            <p>把“定投、少投、加投”写成规则，降低情绪化追涨杀跌。</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>风险提示</h3>
+            <p>用最大回撤、行业集中度和汇率暴露提醒每个指数的主要风险。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="dashboard" class="section dashboard" aria-labelledby="dashboard-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Demo Dashboard</p>
+            <h2 id="dashboard-title">重点指数仪表盘</h2>
+          </div>
+          <p>以下数值为可替换的演示样例，用于验证信息架构与交互体验。</p>
+        </div>
+
+        <div class="index-grid" id="indexGrid" aria-live="polite"></div>
+      </section>
+
+      <section id="strategy" class="section strategy" aria-labelledby="strategy-title">
+        <div class="strategy-panel">
+          <div>
+            <p class="eyebrow">DCA Planner</p>
+            <h2 id="strategy-title">定投金额分配器</h2>
+            <p>
+              输入每月计划投入金额，Demo 会按估值信号和你的关注方向给出一个可执行的分配建议。
+            </p>
+          </div>
+          <form class="planner" id="plannerForm">
+            <label for="monthlyAmount">每月定投金额（人民币）</label>
+            <div class="input-row">
+              <input id="monthlyAmount" name="monthlyAmount" type="number" min="300" step="100" value="3000" />
+              <button class="button primary" type="submit">重新计算</button>
+            </div>
+          </form>
+        </div>
+        <div class="allocation" id="allocation"></div>
+      </section>
+
+      <section id="learn" class="section learn" aria-labelledby="learn-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Beginner Notes</p>
+            <h2 id="learn-title">指数投资新手速览</h2>
+          </div>
+          <p>用更少术语解释 Demo 中出现的专业指标。</p>
+        </div>
+        <div class="learn-grid">
+          <article>
+            <h3>市盈率（PE）</h3>
+            <p>可以粗略理解为“买下公司盈利能力要花多少倍价格”。同一指数的 PE 越高，通常代表估值越贵。</p>
+          </article>
+          <article>
+            <h3>历史分位</h3>
+            <p>表示当前估值在历史区间中的位置。例如 30% 分位意味着它比过去约 70% 时间更便宜。</p>
+          </article>
+          <article>
+            <h3>最大回撤</h3>
+            <p>描述从高点跌到低点的幅度。它不是预测，而是提醒你这类资产可能带来的心理压力。</p>
+          </article>
+          <article>
+            <h3>定投信号</h3>
+            <p>Demo 将信号分为加投、维持、观察和少投。真实投资前仍需结合现金流、风险承受力和产品费率。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Web of Index Demo · 非投资建议，仅用于产品原型与学习参考。</p>
+      <p>下一步可接入指数估值 API、基金净值、用户自选指数和提醒功能。</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
